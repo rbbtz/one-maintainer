@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Maintainer</title>
+<meta name="description" content="Shows which packages in your app only one npm account can publish.">
+<meta name="author" content="Rob Betz">
+<link rel="canonical" href="https://rbbtz.github.io/one-maintainer/">
+<meta property="og:type" content="website"><meta property="og:title" content="One Maintainer"><meta property="og:description" content="Shows which packages in your app only one npm account can publish."><meta property="og:url" content="https://rbbtz.github.io/one-maintainer/"><meta property="og:image" content="https://rbbtz.github.io/one-maintainer/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23a5c8d1'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23f48067'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="src/font.woff2">
+<link rel="stylesheet" href="src/system.css">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main>
+<div class="stage">
+<header class="bar"><p>One Maintainer</p><a href="https://rbbtz.github.io/">Rob Betz</a></header>
+<section class="hero"><h1 id="headline" aria-live="polite"></h1><p class="lede" id="lede">Every app leans on code from strangers. This shows how many of them you have, and how much rests on each. <span id="what"></span></p>
+<figure class="crowd"><svg id="crowd" role="group" aria-label="Each circle is an npm account"></svg></figure><div class="gone"><p id="gone" role="status"></p><button class="btn" id="back" hidden>Bring everyone back</button></div>
+</section>
+</div>
+<section class="panel try"><div><h2>Check your own app</h2><p>Paste a <b>package.json</b> or a list of package names. The names go to npm and deps.dev. Nothing is stored here.</p></div><form id="form"><label class="sr" for="file">Your package.json or package names</label><textarea class="field" id="file" spellcheck="false" placeholder="axios, react, zod"></textarea><p class="row"><button class="btn full">Find who holds it up</button><button type="button" class="btn" id="sample">Back to the sample</button></p><p id="say" role="status"></p></form></section>
+<section class="panel top"><h2>Who holds the most</h2><p class="note">Packages that only this account can publish. If your company earns money with them, these are the people to support.</p><ol id="top"></ol></section>
+<section class="panel wide"><h2 id="surveyhead"></h2><p id="surveysay"></p></section><section class="panel facts" aria-label="About this tool"><div><h2 class="mid">How it works</h2><ul><li>deps.dev lists everything a package pulls in.</li><li>npm lists the accounts that can publish each one.</li><li>Tap an account to see what would have nobody left.</li></ul></div><div><h2 class="mid">What it cannot tell you</h2><ul><li>How many people sit behind an account. Some belong to a team.</li><li>Who is likely to stop. One careful person often beats five absent ones.</li><li>Whether you could copy the package and keep it going yourself.</li></ul></div><div><h2 class="mid">Where the data comes from</h2><ul><li>The <a href="https://www.npmjs.com">npm</a> registry.</li><li><a href="https://deps.dev">deps.dev</a>, the open dependency graph from Google.</li></ul></div></section>
+</main>
+<footer><p>By <a href="https://github.com/rbbtz">Rob Betz</a></p><p><a href="https://github.com/rbbtz/one-maintainer">See the code</a></p><p><a href="https://rbbtz.github.io/#all">All thirty projects</a></p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
